@@ -16,7 +16,8 @@ const app = express();
 // Middleware
 app.use(cors({
     origin: process.env.CLIENT_URL,
-    credentials: true
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"]
 }));
 
 app.use(express.json());
