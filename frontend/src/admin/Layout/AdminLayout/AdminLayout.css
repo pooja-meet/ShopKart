@@ -1,0 +1,71 @@
+
+/* AdminLayout.css */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin-left: 260px;
+    transition: margin-left 0.3s ease;
+}
+
+.admin-content {
+    flex: 1;
+    width: 100%;
+    padding: 28px;
+    overflow-x: auto;
+}
+
+/* Dark Theme */
+[data-theme="dark"] .admin-layout {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+[data-theme="dark"] .admin-main {
+    background: #0f172a;
+}
+
+[data-theme="dark"] .admin-content {
+    color: #f8fafc;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .admin-main {
+        margin-left: 220px;
+    }
+
+    .admin-content {
+        padding: 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .admin-main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 18px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .admin-content {
+        padding: 14px;
+    }
+}

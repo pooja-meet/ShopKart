@@ -1,0 +1,17 @@
+.customer-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--home-bg);
+  color: var(--product-text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.customer-main {
+  flex: 1;
+  background: var(--home-bg);
+  min-width: 0;
+  width: 100%;
+  transition: background 0.3s ease, color 0.3s ease;
+  color: var(--product-text);
+}

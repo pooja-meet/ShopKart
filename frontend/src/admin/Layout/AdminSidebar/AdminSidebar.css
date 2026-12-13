@@ -1,0 +1,126 @@
+
+/* AdminSidebar.css */
+
+.admin-sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: #172554;
+    color: #ffffff;
+    overflow-y: auto;
+}
+
+.admin-logo {
+    margin: 0 0 40px;
+    padding: 0 12px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-menu a {
+    display: flex;
+    align-items: center;
+    padding: 13px 16px;
+    border-radius: 9px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.admin-menu a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.admin-menu a.active {
+    background: #f97316;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Tablet */
+@media (max-width: 1024px) and (min-width: 769px) {
+    .admin-sidebar {
+        width: 220px;
+        padding: 25px 14px;
+    }
+
+    .admin-logo {
+        font-size: 25px;
+    }
+
+    .admin-menu a {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        position: relative;
+        padding: 16px;
+    }
+
+    .admin-logo {
+        margin: 0 0 16px;
+        padding: 0;
+        font-size: 24px;
+    }
+
+    .admin-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .admin-menu a {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .admin-menu a:hover {
+        transform: none;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .admin-sidebar {
+        padding: 14px;
+    }
+
+    .admin-logo {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .admin-menu {
+        gap: 6px;
+    }
+
+    .admin-menu a {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
