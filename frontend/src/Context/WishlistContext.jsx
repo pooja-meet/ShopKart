@@ -11,67 +11,97 @@ import { AuthContext } from "./AuthContext";
 
 export const WishlistContext = createContext();
 
+const GUEST_WISHLIST_KEY = "shopkart-wishlist-guest";
+
+const getSavedWishlist = (key) => {
+  try {
+    const saved = localStorage.getItem(key);
+    const parsed = saved ? JSON.parse(saved) : [];
+
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error("Wishlist loading error:", error);
+    return [];
+  }
+};
+
+const mergeWishlists = (userWishlist, guestWishlist) => {
+  const merged = [...userWishlist];
+
+  guestWishlist.forEach((guestItem) => {
+    const exists = merged.some(
+      (item) => item._id === guestItem._id
+    );
+
+    if (!exists) {
+      merged.push(guestItem);
+    }
+  });
+
+  return merged;
+};
+
 export const WishlistProvider = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
 
-  // Get logged-in user's ID
   const userId = user?._id || user?.id;
 
-  const [wishlist, setWishlist] = useState([]);
-  const [activeUserId, setActiveUserId] = useState(null);
+  const storageKey = userId
+    ? `shopkart-wishlist-${userId}`
+    : GUEST_WISHLIST_KEY;
 
-  // Load user-specific wishlist
+  const [wishlist, setWishlist] = useState([]);
+  const [activeStorageKey, setActiveStorageKey] = useState(null);
+
+  // Load wishlist
   useEffect(() => {
     if (loading) return;
 
-    if (!userId) {
-      setWishlist([]);
-      setActiveUserId(null);
-      return;
-    }
+    let savedWishlist;
 
-    try {
-      const saved = localStorage.getItem(
-        `shopkart-wishlist-${userId}`
+    if (userId) {
+      const userWishlist = getSavedWishlist(storageKey);
+      const guestWishlist = getSavedWishlist(GUEST_WISHLIST_KEY);
+
+      savedWishlist = mergeWishlists(
+        userWishlist,
+        guestWishlist
       );
 
-      const parsedWishlist = saved
-        ? JSON.parse(saved)
-        : [];
-
-      setWishlist(
-        Array.isArray(parsedWishlist) ? parsedWishlist : []
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify(savedWishlist)
       );
-    } catch (error) {
-      console.error("Wishlist loading error:", error);
-      setWishlist([]);
+
+      localStorage.removeItem(GUEST_WISHLIST_KEY);
+    } else {
+      savedWishlist = getSavedWishlist(GUEST_WISHLIST_KEY);
     }
 
-    setActiveUserId(userId);
-  }, [userId, loading]);
+    setWishlist(savedWishlist);
+    setActiveStorageKey(storageKey);
 
-  // Save wishlist for current user
+  }, [userId, loading, storageKey]);
+
+  // Save wishlist
   useEffect(() => {
     if (
       loading ||
-      !userId ||
-      activeUserId !== userId
+      activeStorageKey !== storageKey
     ) {
       return;
     }
 
     localStorage.setItem(
-      `shopkart-wishlist-${userId}`,
+      storageKey,
       JSON.stringify(wishlist)
     );
-  }, [wishlist, userId, activeUserId, loading]);
+
+  }, [wishlist, storageKey, activeStorageKey, loading]);
 
   // Add or remove product
   const toggleWishlist = (product) => {
-    if (!userId) {
-      toast.error("Please login to use wishlist!");
-      return;
-    }
+    if (!product?._id) return;
 
     const exists = wishlist.some(
       (item) => item._id === product._id
@@ -80,8 +110,8 @@ export const WishlistProvider = ({ children }) => {
     setWishlist((prev) =>
       exists
         ? prev.filter(
-            (item) => item._id !== product._id
-          )
+          (item) => item._id !== product._id
+        )
         : [...prev, product]
     );
 
@@ -89,6 +119,13 @@ export const WishlistProvider = ({ children }) => {
       exists
         ? "Product removed from wishlist!"
         : "Product added to wishlist!"
+    );
+  };
+
+  // Check product in wishlist
+  const isInWishlist = (id) => {
+    return wishlist.some(
+      (item) => item._id === id
     );
   };
 
@@ -101,6 +138,7 @@ export const WishlistProvider = ({ children }) => {
         wishlist,
         setWishlist,
         toggleWishlist,
+        isInWishlist,
         wishlistCount
       }}
     >
@@ -109,5 +147,4 @@ export const WishlistProvider = ({ children }) => {
   );
 };
 
-// Custom Hook
 export const useWishlist = () => useContext(WishlistContext);

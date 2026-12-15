@@ -1,11 +1,10 @@
+
 import { createContext, useState, useEffect } from "react";
-import API_URL from '../services/api'
+import API_URL from "../services/api";
 
 export const AdminAuthContext = createContext();
 
-
 export function AdminAuthProvider({ children }) {
-
     const [admin, setAdmin] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -13,9 +12,12 @@ export function AdminAuthProvider({ children }) {
     useEffect(() => {
         const checkAdminAuth = async () => {
             try {
-                const response = await fetch(`${API_URL}/auth/admin/me`, {
-                    credentials: "include",
-                });
+                const response = await fetch(
+                    `${API_URL}/auth/admin/me`,
+                    {
+                        credentials: "include",
+                    }
+                );
 
                 if (response.status === 401) {
                     setAdmin(null);
@@ -32,6 +34,7 @@ export function AdminAuthProvider({ children }) {
             } catch (error) {
                 console.error("Admin auth error:", error);
                 setAdmin(null);
+
             } finally {
                 setLoading(false);
             }
@@ -43,10 +46,13 @@ export function AdminAuthProvider({ children }) {
     // Admin Logout
     const logoutAdmin = async () => {
         try {
-            const response = await fetch(`${API_URL}/admin/logout`, {
-                method: "POST",
-                credentials: "include",
-            });
+            const response = await fetch(
+                `${API_URL}/auth/admin/logout`,
+                {
+                    method: "POST",
+                    credentials: "include",
+                }
+            );
 
             const result = await response.json();
 
@@ -58,14 +64,19 @@ export function AdminAuthProvider({ children }) {
             return true;
 
         } catch (error) {
-            console.error("Auth error:", error);
-            setUser(null);
+            console.error("Admin logout error:", error);
+            return false;
         }
     };
 
     return (
         <AdminAuthContext.Provider
-            value={{ admin, setAdmin, logoutAdmin, loading }}
+            value={{
+                admin,
+                setAdmin,
+                logoutAdmin,
+                loading
+            }}
         >
             {children}
         </AdminAuthContext.Provider>

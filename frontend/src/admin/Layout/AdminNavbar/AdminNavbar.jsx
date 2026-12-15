@@ -22,15 +22,23 @@ export default function AdminNavbar() {
 
     return (
         <header className="admin-topbar">
-            <h3>Admin Panel</h3>
+
+            <h3 className="admin-page-title">Admin Panel</h3>
 
             <div className="admin-profile">
-                <span>{admin?.name || "Admin"}</span>
+                <span className="admin-name">
+                    {admin?.name || "Admin"}
+                </span>
 
-                <button type="button" onClick={handleLogout}>
+                <button
+                    type="button"
+                    className="admin-logout-btn"
+                    onClick={handleLogout}
+                >
                     Logout
                 </button>
             </div>
+
         </header>
     );
 }

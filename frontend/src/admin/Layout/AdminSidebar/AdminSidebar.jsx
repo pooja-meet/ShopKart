@@ -1,32 +1,70 @@
+
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { FiMenu, FiX } from "react-icons/fi";
 import "./AdminSidebar.css";
 
 export default function AdminSidebar() {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    const closeMenu = () => setMenuOpen(false);
+
     return (
-        <aside className="admin-sidebar">
+        <>
+            {/* Hamburger button */}
+            <button
+                type="button"
+                className={`sidebar-toggle ${menuOpen ? "hidden" : ""}`}
+                onClick={() => setMenuOpen(!menuOpen)}
+                aria-label="Open sidebar"
+                aria-expanded={menuOpen}
+            >
+                <FiMenu />
+            </button>
 
-            <h2 className="admin-logo">ShopKart</h2>
+            {/* Overlay */}
+            {menuOpen && (
+                <div
+                    className="sidebar-overlay"
+                    onClick={closeMenu}
+                />
+            )}
 
-            <nav className="admin-menu">
+            <aside className={`admin-sidebar ${menuOpen ? "open" : ""}`}>
 
-                <NavLink to="/admin" end>
-                    Dashboard
-                </NavLink>
+                <div className="sidebar-header">
+                    <h2 className="admin-logo">ShopKart</h2>
 
-                <NavLink to="/admin/add-product">
-                    Add Product
-                </NavLink>
+                    {/* Only one close button */}
+                    <button
+                        type="button"
+                        className="sidebar-close"
+                        onClick={closeMenu}
+                        aria-label="Close sidebar"
+                    >
+                        <FiX />
+                    </button>
+                </div>
 
-                <NavLink to="/admin/products">
-                    Manage Products
-                </NavLink>
+                <nav className="admin-menu">
+                    <NavLink to="/admin" end onClick={closeMenu}>
+                        Dashboard
+                    </NavLink>
 
-                <NavLink to="/admin/orders">
-                    Manage Orders
-                </NavLink>
+                    <NavLink to="/admin/add-product" onClick={closeMenu}>
+                        Add Product
+                    </NavLink>
 
-            </nav>
+                    <NavLink to="/admin/products" onClick={closeMenu}>
+                        Manage Products
+                    </NavLink>
 
-        </aside>
+                    <NavLink to="/admin/orders" onClick={closeMenu}>
+                        Manage Orders
+                    </NavLink>
+                </nav>
+
+            </aside>
+        </>
     );
 }
