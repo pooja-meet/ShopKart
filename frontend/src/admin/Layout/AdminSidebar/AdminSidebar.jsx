@@ -47,8 +47,21 @@ export default function AdminSidebar() {
                 </div>
 
                 <nav className="admin-menu">
+
                     <NavLink to="/admin" end onClick={closeMenu}>
                         Dashboard
+                    </NavLink>
+
+                    <NavLink to="/admin/categories/import" onClick={closeMenu}>
+                        Import Category 
+                    </NavLink>
+
+                    <NavLink to="/admin/categories/add" onClick={closeMenu}>
+                        Add Category
+                    </NavLink>
+
+                    <NavLink to="/admin/categories" onClick={closeMenu}>
+                        Manage Category
                     </NavLink>
 
                     <NavLink to="/admin/add-product" onClick={closeMenu}>

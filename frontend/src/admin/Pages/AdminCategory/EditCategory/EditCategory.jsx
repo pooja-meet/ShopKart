@@ -200,6 +200,7 @@ export default function EditCategory() {
                     <label htmlFor="categoryStatus">Status</label>
                     <select
                         id="categoryStatus"
+                        name="isActive"
                         value={formData.isActive ? "true" : "false"}
                         onChange={(e) =>
                             setFormData((previous) => ({

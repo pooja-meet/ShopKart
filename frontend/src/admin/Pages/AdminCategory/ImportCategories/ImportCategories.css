@@ -1,32 +1,34 @@
 
-/* ImportCategories.css */
+/* =========================
+   Import Category Page
+========================= */
 
 .import-category-page {
     width: 100%;
-    max-width: 1050px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 10px 0 30px;
-    color: #0f172a;
+    padding: 24px;
+    box-sizing: border-box;
+    color: var(--product-text, #172554);
 }
 
 /* Header */
 
 .import-category-header {
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .import-category-header h2 {
     margin: 0 0 8px;
-    color: #172554;
-    font-size: 26px;
-    font-weight: 750;
+    font-size: 25px;
+    font-weight: 700;
 }
 
 .import-category-header p {
     margin: 0;
-    color: #64748b;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.6;
+    color: var(--product-muted, #64748b);
 }
 
 /* Upload Card */
@@ -34,16 +36,21 @@
 .import-category-card {
     width: 100%;
     max-width: 650px;
-    margin: 0 auto 30px;
-    padding: 32px;
+    margin: 0 auto 28px;
+    padding: 30px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    gap: 16px;
+
+    background: var(--product-bg, #ffffff);
+    border: 1px solid var(--product-border, #e2e8f0);
     border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--product-shadow);
+
+    box-sizing: border-box;
 }
 
 .import-icon {
@@ -52,80 +59,83 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 18px;
-    border-radius: 18px;
-    background: #fff7ed;
+
+    border-radius: 50%;
+    background: var(--product-hover, #fff7ed);
 }
 
 .import-icon span {
-    font-size: 32px;
+    font-size: 30px;
 }
 
 .import-category-card > h3 {
-    margin: 0 0 9px;
-    color: #172554;
+    margin: 0;
     font-size: 21px;
     font-weight: 700;
 }
 
 .import-description {
-    margin: 0 0 24px;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.6;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--product-muted, #64748b);
 }
 
-/* Upload Area */
+/* Excel Upload Area */
 
 .excel-upload-area {
     width: 100%;
-    min-height: 190px;
-    padding: 25px 15px;
+    min-height: 170px;
+    padding: 22px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    border: 2px dashed #cbd5e1;
-    border-radius: 12px;
-    background: #f8fafc;
+
+    border: 2px dashed var(--product-border, #e2e8f0);
+    border-radius: 10px;
+
+    background: var(--product-hover, #fff7ed);
     cursor: pointer;
-    transition: all 0.25s ease;
+    box-sizing: border-box;
+    transition: 0.2s ease;
 }
 
 .excel-upload-area:hover {
-    border-color: #f97316;
-    background: #fff7ed;
+    border-color: var(--product-primary, #f97316);
 }
 
 .upload-icon {
-    font-size: 35px;
+    font-size: 32px;
 }
 
 .excel-upload-area strong {
-    color: #172554;
     font-size: 15px;
-    font-weight: 700;
+    color: var(--product-text, #172554);
 }
 
-.excel-upload-area > span:not(.upload-icon) {
-    color: #64748b;
+.excel-upload-area span:not(.upload-icon) {
     font-size: 12px;
+    color: var(--product-muted, #64748b);
 }
 
 /* Selected File */
 
 .selected-excel-file {
     width: 100%;
-    margin-top: 18px;
-    padding: 13px 15px;
+    padding: 12px;
+
     display: flex;
     align-items: center;
     gap: 12px;
+
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--product-bg, #fff);
+    box-sizing: border-box;
     text-align: left;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 9px;
 }
 
 .selected-excel-file > span {
@@ -137,38 +147,31 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 .selected-file-info strong {
-    overflow: hidden;
-    color: #172554;
     font-size: 13px;
-    font-weight: 650;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 .selected-file-info small {
-    color: #64748b;
     font-size: 11px;
+    color: var(--product-muted, #64748b);
 }
 
 .remove-file-btn {
     width: 30px;
     height: 30px;
     flex-shrink: 0;
+
     border: none;
-    border-radius: 7px;
+    border-radius: 6px;
     background: #fee2e2;
     color: #dc2626;
+
     font-size: 15px;
     cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.remove-file-btn:hover:not(:disabled) {
-    background: #fecaca;
 }
 
 .remove-file-btn:disabled {
@@ -181,22 +184,22 @@
 .import-excel-btn {
     width: 100%;
     min-height: 46px;
-    margin-top: 22px;
     padding: 12px 20px;
-    border: 1px solid #f97316;
+
+    border: none;
     border-radius: 8px;
-    background: #f97316;
+
+    background: var(--product-primary, #f97316);
     color: #ffffff;
+
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: 0.2s ease;
 }
 
 .import-excel-btn:hover:not(:disabled) {
-    background: #ea580c;
-    border-color: #ea580c;
-    transform: translateY(-2px);
+    background: var(--product-primary-hover, #ea580c);
 }
 
 .import-excel-btn:disabled {
@@ -204,241 +207,124 @@
     cursor: not-allowed;
 }
 
-/* Success Result */
+/* Import Success Result */
 
 .import-success-result {
     width: 100%;
-    margin-top: 25px;
-    padding: 20px;
-    border: 1px solid #bbf7d0;
+    padding: 18px;
+
+    border: 1px solid #86efac;
     border-radius: 10px;
     background: #f0fdf4;
-    text-align: left;
+    box-sizing: border-box;
 }
 
 .import-success-result h3 {
-    margin: 0 0 18px;
+    margin: 0 0 16px;
     color: #15803d;
     font-size: 17px;
-    font-weight: 750;
-    text-align: center;
 }
 
 .import-result-stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
 }
 
 .import-result-stats > div {
-    padding: 14px 8px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    border-radius: 8px;
-    background: #ffffff;
-    text-align: center;
+    gap: 6px;
 }
 
 .import-result-stats strong {
-    color: #172554;
     font-size: 25px;
-    font-weight: 750;
+    color: #15803d;
 }
 
 .import-result-stats span {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 12px;
+    color: #166534;
 }
 
-/* Excel Format Info */
+/* Excel Format Information */
 
 .excel-format-info {
     width: 100%;
-    padding: 25px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    padding: 24px;
+
+    background: var(--product-bg, #ffffff);
+    border: 1px solid var(--product-border, #e2e8f0);
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    box-shadow: var(--product-shadow);
+
+    box-sizing: border-box;
 }
 
 .excel-format-info h3 {
-    margin: 0 0 10px;
-    color: #172554;
+    margin: 0 0 12px;
     font-size: 19px;
-    font-weight: 700;
 }
 
-.excel-format-info > p {
-    margin: 0 0 18px;
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.6;
+.excel-format-info p {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--product-muted, #64748b);
 }
 
-/* Format Table */
+/* Table */
 
 .excel-format-info table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
-    margin-bottom: 18px;
+}
+
+.excel-format-info th,
+.excel-format-info td {
+    padding: 12px;
+    border: 1px solid var(--product-border, #e2e8f0);
+    font-size: 13px;
+    overflow-wrap: anywhere;
 }
 
 .excel-format-info th {
-    padding: 13px 15px;
-    background: #172554;
-    color: #ffffff;
-    font-size: 12px;
+    background: var(--product-hover, #fff7ed);
+    color: var(--product-text, #172554);
     font-weight: 700;
 }
 
-.excel-format-info th:first-child {
-    border-radius: 7px 0 0 0;
-}
-
-.excel-format-info th:last-child {
-    border-radius: 0 7px 0 0;
-}
-
 .excel-format-info td {
-    padding: 12px 15px;
-    color: #475569;
-    font-size: 13px;
-    border-bottom: 1px solid #e2e8f0;
+    color: var(--product-text, #172554);
 }
-
-.excel-format-info tbody tr:hover {
-    background: #f8fafc;
-}
-
-.excel-format-info tbody tr:last-child td {
-    border-bottom: none;
-}
-
-/* Instructions */
 
 .excel-format-info ul {
-    margin: 0;
+    margin: 18px 0 0;
     padding-left: 22px;
 }
 
 .excel-format-info li {
     margin-bottom: 9px;
-    color: #475569;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.5;
+    color: var(--product-muted, #64748b);
 }
 
-.excel-format-info li::marker {
-    color: #f97316;
-}
-
-/* Dark Theme */
-
-[data-theme="dark"] .import-category-page {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .import-category-header h2,
-[data-theme="dark"] .excel-format-info h3,
-[data-theme="dark"] .import-category-card > h3 {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .import-category-header p,
-[data-theme="dark"] .import-description,
-[data-theme="dark"] .excel-format-info > p {
-    color: #94a3b8;
-}
-
-[data-theme="dark"] .import-category-card,
-[data-theme="dark"] .excel-format-info {
-    background: #1e293b;
-    border-color: #334155;
-    box-shadow: none;
-}
-
-[data-theme="dark"] .import-icon {
-    background: #431f0b;
-}
-
-[data-theme="dark"] .excel-upload-area {
-    background: #0f172a;
-    border-color: #475569;
-}
-
-[data-theme="dark"] .excel-upload-area:hover {
-    background: #292016;
-    border-color: #f97316;
-}
-
-[data-theme="dark"] .excel-upload-area strong {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .excel-upload-area > span:not(.upload-icon) {
-    color: #94a3b8;
-}
-
-[data-theme="dark"] .selected-excel-file {
-    background: #0f172a;
-    border-color: #334155;
-}
-
-[data-theme="dark"] .selected-file-info strong {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .selected-file-info small {
-    color: #94a3b8;
-}
-
-[data-theme="dark"] .import-success-result {
-    background: #052e16;
-    border-color: #166534;
-}
-
-[data-theme="dark"] .import-success-result h3 {
-    color: #86efac;
-}
-
-[data-theme="dark"] .import-result-stats > div {
-    background: #14532d;
-}
-
-[data-theme="dark"] .import-result-stats strong {
-    color: #f0fdf4;
-}
-
-[data-theme="dark"] .import-result-stats span {
-    color: #bbf7d0;
-}
-
-[data-theme="dark"] .excel-format-info td {
-    color: #cbd5e1;
-    border-bottom-color: #334155;
-}
-
-[data-theme="dark"] .excel-format-info tbody tr:hover {
-    background: #263449;
-}
-
-[data-theme="dark"] .excel-format-info li {
-    color: #cbd5e1;
-}
-
-/* Tablet */
+/* =========================
+   Tablet
+========================= */
 
 @media (max-width: 768px) {
+    .import-category-page {
+        padding: 20px 16px;
+    }
+
     .import-category-header h2 {
-        font-size: 23px;
+        font-size: 22px;
     }
 
     .import-category-card {
-        padding: 25px;
+        padding: 24px;
     }
 
     .excel-format-info {
@@ -446,50 +332,141 @@
     }
 }
 
-/* Mobile */
+/* =========================
+   Mobile
+========================= */
 
-@media (max-width: 520px) {
+@media (max-width: 480px) {
+    .import-category-page {
+        padding: 16px 12px;
+    }
+
+    .import-category-header {
+        margin-bottom: 18px;
+    }
+
     .import-category-header h2 {
-        font-size: 21px;
+        font-size: 19px;
     }
 
     .import-category-header p {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .import-category-card {
-        padding: 20px 15px;
+        padding: 17px 13px;
+        gap: 13px;
+        border-radius: 10px;
+    }
+
+    .import-icon {
+        width: 54px;
+        height: 54px;
+    }
+
+    .import-icon span {
+        font-size: 25px;
+    }
+
+    .import-category-card > h3 {
+        font-size: 18px;
+    }
+
+    .import-description {
+        font-size: 12px;
     }
 
     .excel-upload-area {
-        min-height: 170px;
-        padding: 20px 10px;
+        min-height: 145px;
+        padding: 15px 10px;
     }
 
     .excel-upload-area strong {
         font-size: 13px;
     }
 
-    .import-result-stats {
-        grid-template-columns: 1fr;
+    .excel-upload-area span:not(.upload-icon) {
+        font-size: 11px;
     }
 
-    .import-result-stats > div {
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 12px 15px;
+    .import-excel-btn {
+        min-height: 43px;
+        font-size: 13px;
+    }
+
+    .import-success-result {
+        padding: 13px 9px;
+    }
+
+    .import-success-result h3 {
+        font-size: 15px;
+    }
+
+    .import-result-stats {
+        gap: 6px;
+    }
+
+    .import-result-stats strong {
+        font-size: 20px;
+    }
+
+    .import-result-stats span {
+        font-size: 10px;
     }
 
     .excel-format-info {
-        padding: 17px 12px;
-        overflow-x: auto;
+        padding: 15px 11px;
+        border-radius: 9px;
     }
 
-    .excel-format-info table {
-        min-width: 430px;
+    .excel-format-info h3 {
+        font-size: 17px;
+    }
+
+    .excel-format-info p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .excel-format-info th,
+    .excel-format-info td {
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+    .excel-format-info ul {
+        padding-left: 18px;
     }
 
     .excel-format-info li {
-        font-size: 12px;
+        font-size: 11px;
+    }
+}
+
+/* =========================
+   Extra Small Mobile
+========================= */
+
+@media (max-width: 350px) {
+    .import-category-page {
+        padding: 12px 8px;
+    }
+
+    .import-category-card {
+        padding: 13px 9px;
+    }
+
+    .import-result-stats strong {
+        font-size: 17px;
+    }
+
+    .import-result-stats span {
+        font-size: 9px;
+    }
+
+    .excel-format-info th,
+    .excel-format-info td {
+        padding: 7px 3px;
+        font-size: 10px;
     }
 }
