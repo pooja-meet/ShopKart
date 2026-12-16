@@ -11,6 +11,7 @@ const orderRoutes = require("./routes/orderRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const addressRoutes = require("./routes/addressRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 const app = express();
 
 // Middleware
@@ -30,7 +31,7 @@ app.use("/api/admin/dashboard", dashboardRoutes);
 app.use("/api/addresses", addressRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
-
+app.use("/api/notifications", notificationRoutes);
 // Test API
 app.get("/", (req, res) => {
     res.json({

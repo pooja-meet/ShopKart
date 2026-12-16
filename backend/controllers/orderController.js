@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
+const Notification = require("../models/Notification");
 
 // Helper: Create HTTP errors
 const createError = (statusCode, message) => {
@@ -10,6 +11,7 @@ const createError = (statusCode, message) => {
 };
 
 // 1. Customer: Place Order
+
 const placeOrder = async (req, res) => {
     let session;
 
@@ -49,12 +51,8 @@ const placeOrder = async (req, res) => {
 
         // Validate shipping address
         const requiredFields = [
-            "name",
-            "phone",
-            "address",
-            "city",
-            "state",
-            "pincode"
+            "name", "phone", "address",
+            "city", "state", "pincode"
         ];
 
         if (
@@ -72,7 +70,7 @@ const placeOrder = async (req, res) => {
             });
         }
 
-        // Validate and combine duplicate product IDs
+        // Combine duplicate product IDs
         const quantityMap = new Map();
 
         for (const item of items) {
@@ -103,14 +101,13 @@ const placeOrder = async (req, res) => {
             quantityMap.set(productId, newQuantity);
         }
 
-        // Start MongoDB transaction
+        // Start transaction
         session = await mongoose.startSession();
 
         let createdOrder;
 
         await session.withTransaction(async () => {
 
-            // Fetch actual active products
             const products = await Product.find({
                 _id: { $in: [...quantityMap.keys()] },
                 isActive: true
@@ -126,7 +123,7 @@ const placeOrder = async (req, res) => {
             const orderItems = [];
             let subtotal = 0;
 
-            // Check stock and calculate actual price
+            // Check stock and reduce inventory
             for (const product of products) {
                 const quantity = quantityMap.get(
                     String(product._id)
@@ -139,7 +136,6 @@ const placeOrder = async (req, res) => {
                     );
                 }
 
-                // Reduce stock safely
                 const stockUpdate = await Product.updateOne(
                     {
                         _id: product._id,
@@ -159,7 +155,6 @@ const placeOrder = async (req, res) => {
                     );
                 }
 
-                // Calculate subtotal using database price
                 subtotal += product.price * quantity;
 
                 orderItems.push({
@@ -171,9 +166,7 @@ const placeOrder = async (req, res) => {
                 });
             }
 
-            // Calculate delivery charge
             const deliveryCharge = subtotal > 2000 ? 40 : 0;
-            // Calculate final amount
             const totalAmount = subtotal + deliveryCharge;
 
             // Create order
@@ -184,7 +177,6 @@ const placeOrder = async (req, res) => {
                     subtotal,
                     deliveryCharge,
                     totalAmount,
-
                     shippingAddress: {
                         name: shippingAddress.name.trim(),
                         phone: shippingAddress.phone.trim(),
@@ -193,7 +185,6 @@ const placeOrder = async (req, res) => {
                         state: shippingAddress.state.trim(),
                         pincode: shippingAddress.pincode.trim()
                     },
-
                     paymentMethod: "COD",
                     paymentStatus: "Pending",
                     orderStatus: "Pending"
@@ -201,9 +192,22 @@ const placeOrder = async (req, res) => {
                 { session }
             );
 
+            // Create admin notification
+            await Notification.create(
+                [{
+                    title: "New Order Received",
+                    message: `${shippingAddress.name.trim()} placed a new order of ₹${totalAmount.toLocaleString("en-IN")}.`,
+                    type: "order",
+                    relatedOrder: order._id,
+                    link: "/admin/orders"
+                }],
+                { session }
+            );
+
             createdOrder = order;
         });
 
+        // Send response AFTER transaction succeeds
         return res.status(201).json({
             success: true,
             message: "Order placed successfully",
@@ -226,7 +230,6 @@ const placeOrder = async (req, res) => {
         }
     }
 };
-
 
 // 2. Admin: Get All Orders
 const getAllOrders = async (req, res) => {
