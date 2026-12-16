@@ -1,47 +1,45 @@
 
-/* ================================
-   MANAGE ORDERS
-================================ */
-
+/* Main Page */
 .manage-orders {
     width: 100%;
-    min-width: 0;
+    max-width: 1500px;
+    margin: 0 auto;
     padding: 24px;
-    color: #0f172a;
+    box-sizing: border-box;
+    color: var(--product-text, #172554);
 }
 
+/* Heading */
 .manage-orders h1 {
     margin: 0 0 10px;
-    color: #172554;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
+    color: var(--product-text, #172554);
 }
 
 .order-count {
     display: inline-flex;
     align-items: center;
-    margin: 8px 0 22px;
-    padding: 9px 16px;
-    border-radius: 8px;
-    background: #fff7ed;
-    color: #c2410c;
-    font-size: 14px;
+    margin: 0 0 22px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    background: var(--product-hover, #fff7ed);
+    color: var(--product-text, #172554);
+    font-size: 13px;
     font-weight: 600;
 }
 
-/* ================================
-   TABLE WRAPPER
-================================ */
-
+/* Table Wrapper */
 .orders-table-wrapper {
     width: 100%;
     overflow-x: auto;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    background: var(--product-bg, #ffffff);
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 10px;
+    box-shadow: var(--product-shadow);
 }
 
+/* Table */
 .orders-table {
     width: 100%;
     min-width: 1050px;
@@ -49,205 +47,138 @@
     text-align: left;
 }
 
-.orders-table thead {
-    background: #172554;
-    color: #ffffff;
+.orders-table th,
+.orders-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--product-border, #e2e8f0);
+    font-size: 12px;
+    vertical-align: middle;
 }
 
 .orders-table th {
-    padding: 16px 14px;
-    font-size: 13px;
-    font-weight: 600;
+    background: var(--product-hover, #fff7ed);
+    color: var(--product-text, #172554);
+    font-size: 12px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 .orders-table td {
-    padding: 15px 14px;
-    border-bottom: 1px solid #e2e8f0;
-    color: #334155;
-    font-size: 13px;
-    vertical-align: middle;
-}
-
-.orders-table tbody tr {
-    transition: background 0.2s ease;
-}
-
-.orders-table tbody tr:hover {
-    background: #f8fafc;
+    color: var(--product-muted, #64748b);
 }
 
 .orders-table tbody tr:last-child td {
     border-bottom: none;
 }
 
+.orders-table tbody tr:hover {
+    background: var(--product-hover, #fff7ed);
+}
+
+/* Customer Details */
 .orders-table td small {
     display: inline-block;
     margin-top: 5px;
-    color: #64748b;
+    color: var(--product-muted, #64748b);
     font-size: 11px;
     overflow-wrap: anywhere;
 }
 
-.orders-table td select {
-    width: 155px;
-    padding: 9px 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+/* Product Names */
+.orders-table td div {
+    margin-bottom: 5px;
+    color: var(--product-text, #172554);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.orders-table td div:last-child {
+    margin-bottom: 0;
+}
+
+/* Order Status Dropdown */
+.orders-table select {
+    min-width: 135px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 6px;
     outline: none;
-    background: #ffffff;
-    color: #0f172a;
+    background: var(--product-bg, #ffffff);
+    color: var(--product-text, #172554);
     font-size: 12px;
     cursor: pointer;
-    transition: border-color 0.2s ease;
+    transition: 0.2s ease;
 }
 
-.orders-table td select:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+.orders-table select:focus {
+    border-color: var(--product-primary, #f97316);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
 }
 
-/* ================================
-   UPDATE BUTTON
-================================ */
-
+/* Update Button */
 .orders-table td button {
-    min-width: 85px;
-    padding: 9px 14px;
+    min-height: 34px;
+    padding: 0 14px;
     border: none;
-    border-radius: 7px;
-    background: #f97316;
+    border-radius: 6px;
+    background: var(--product-primary, #f97316);
     color: #ffffff;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+    transition: 0.2s ease;
 }
 
 .orders-table td button:hover:not(:disabled) {
-    background: #ea580c;
+    background: var(--product-primary-hover, #ea580c);
     transform: translateY(-1px);
 }
 
 .orders-table td button:disabled {
-    background: #94a3b8;
+    opacity: 0.6;
     cursor: not-allowed;
-    opacity: 0.7;
 }
 
-/* ================================
-   EMPTY & LOADING STATE
-================================ */
-
+/* Empty State */
 .manage-orders > p:not(.order-count) {
-    margin-top: 25px;
-    padding: 30px;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #64748b;
+    padding: 35px 15px;
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 9px;
+    background: var(--product-bg, #ffffff);
+    color: var(--product-muted, #64748b);
     text-align: center;
+    font-size: 14px;
 }
 
+/* Loading */
 .manage-orders > h2 {
-    padding: 40px 20px;
-    color: #172554;
-    font-size: 20px;
-    text-align: center;
+    padding: 30px 0;
+    color: var(--product-muted, #64748b);
+    font-size: 18px;
 }
 
-/* ================================
-   DARK THEME
-================================ */
-
-[data-theme="dark"] .manage-orders {
-    color: #e2e8f0;
-}
-
-[data-theme="dark"] .manage-orders h1 {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .order-count {
-    background: #431407;
-    color: #fdba74;
-}
-
-[data-theme="dark"] .orders-table-wrapper {
-    background: #1e293b;
-    border-color: #334155;
-    box-shadow: none;
-}
-
-[data-theme="dark"] .orders-table thead {
-    background: #0f172a;
-}
-
-[data-theme="dark"] .orders-table td {
-    border-bottom-color: #334155;
-    color: #e2e8f0;
-}
-
-[data-theme="dark"] .orders-table tbody tr:hover {
-    background: #273449;
-}
-
-[data-theme="dark"] .orders-table td small {
-    color: #94a3b8;
-}
-
-[data-theme="dark"] .orders-table td select {
-    border-color: #475569;
-    background: #0f172a;
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .manage-orders > p:not(.order-count) {
-    border-color: #475569;
-    background: #1e293b;
-    color: #cbd5e1;
-}
-
-[data-theme="dark"] .manage-orders > h2 {
-    color: #f8fafc;
-}
-
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
-
-@media (max-width: 1024px) {
-    .manage-orders {
-        padding: 20px;
-    }
-
-    .orders-table {
-        min-width: 1000px;
-    }
-}
-
+/* Tablet */
 @media (max-width: 768px) {
     .manage-orders {
-        padding: 16px;
+        padding: 20px 14px;
     }
 
     .manage-orders h1 {
-        font-size: 24px;
-    }
-
-    .order-count {
-        margin-bottom: 16px;
+        font-size: 23px;
     }
 
     .orders-table th,
     .orders-table td {
-        padding: 12px 10px;
+        padding: 13px 11px;
     }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
     .manage-orders {
-        padding: 12px;
+        padding: 15px 10px;
     }
 
     .manage-orders h1 {
@@ -255,10 +186,45 @@
     }
 
     .order-count {
+        margin-bottom: 16px;
+        padding: 8px 12px;
         font-size: 12px;
     }
 
     .orders-table {
-        min-width: 950px;
+        min-width: 1000px;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        padding: 11px 10px;
+        font-size: 11px;
+    }
+
+    .orders-table th {
+        font-size: 11px;
+    }
+
+    .orders-table select {
+        min-width: 125px;
+        min-height: 34px;
+        font-size: 11px;
+    }
+
+    .orders-table td button {
+        min-height: 32px;
+        padding: 0 11px;
+        font-size: 11px;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 350px) {
+    .manage-orders {
+        padding: 12px 8px;
+    }
+
+    .manage-orders h1 {
+        font-size: 19px;
     }
 }

@@ -1,136 +1,421 @@
-
+/* Main Navbar */
 .admin-topbar {
     width: 100%;
-    min-height: 70px;
-    padding: 12px 28px;
+    min-height: 76px;
+    padding: 0 28px;
+    box-sizing: border-box;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 20px;
 
     position: sticky;
     top: 0;
     z-index: 900;
 
-    background: var(--product-bg, #fff);
-    color: var(--product-text, #172554);
+    background: var(--product-bg, #ffffff);
     border-bottom: 1px solid var(--product-border, #e2e8f0);
-    box-shadow: var(--product-shadow);
-
-    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
 
-.admin-page-title {
-    margin: 0;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-.admin-profile {
+/* Left Section */
+.admin-topbar-left {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 16px;
+    gap: 13px;
     min-width: 0;
 }
 
-.admin-name {
-    font-size: 14px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+.admin-title-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff7ed;
+    color: #f97316;
+    border-radius: 10px;
+    font-size: 21px;
 }
 
-.admin-logout-btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 7px;
+.admin-title-content h3 {
+    margin: 0;
+    color: var(--product-text, #172554);
+    font-size: 18px;
+    font-weight: 700;
+}
 
-    background: var(--product-primary, #f97316);
-    color: #fff;
+.admin-title-content p {
+    margin: 4px 0 0;
+    color: var(--product-muted, #64748b);
+    font-size: 12px;
+}
+
+/* Right Section */
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Profile */
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.admin-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: #172554;
+    color: #ffffff;
 
     font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.admin-name {
+    color: var(--product-text, #172554);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.admin-role {
+    color: var(--product-muted, #64748b);
+    font-size: 11px;
+}
+
+/* Divider */
+.admin-topbar-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--product-border, #e2e8f0);
+}
+
+/* Logout Button */
+.admin-logout-btn {
+    min-height: 40px;
+    padding: 0 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid #fee2e2;
+    border-radius: 8px;
+
+    background: #fff7f7;
+    color: #dc2626;
+
+    font-size: 13px;
     font-weight: 600;
-    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.admin-logout-btn svg {
+    font-size: 17px;
+}
+
+.admin-logout-btn:hover {
+    background: #fee2e2;
+    border-color: #fecaca;
+    transform: translateY(-1px);
+}
+
+.admin-logout-btn:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 3px;
+}
+
+/* Common Icon Buttons */
+.admin-icon-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    border: 1px solid var(--product-border);
+    border-radius: 9px;
+    background: var(--product-bg);
+    color: var(--product-text);
+
+    font-size: 19px;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-.admin-logout-btn:hover {
-    background: var(--product-primary-hover, #ea580c);
+.admin-icon-btn:hover {
+    background: var(--product-hover);
+    color: var(--product-primary);
+    border-color: var(--product-primary);
 }
+
+/* Notification */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+
+    width: 8px;
+    height: 8px;
+
+    border: 2px solid var(--product-bg);
+    border-radius: 50%;
+    background: #ef4444;
+}
+
+/* Notification Dropdown */
+.notification-dropdown {
+    position: absolute;
+    top: 52px;
+    right: 0;
+
+    width: 320px;
+    max-width: calc(100vw - 24px);
+
+    background: var(--product-bg);
+    border: 1px solid var(--product-border);
+    border-radius: 12px;
+
+    box-shadow: var(--product-shadow-hover);
+    z-index: 1500;
+    overflow: hidden;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 16px;
+    border-bottom: 1px solid var(--product-border);
+}
+
+.notification-header h4 {
+    margin: 0 0 5px;
+    color: var(--product-text);
+    font-size: 15px;
+}
+
+.notification-header p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 11px;
+}
+
+.notification-close {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 6px;
+    background: var(--product-hover);
+    color: var(--product-text);
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.notification-close:hover {
+    color: var(--product-primary);
+}
+
+.notification-empty {
+    min-height: 190px;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.notification-empty>svg {
+    font-size: 30px;
+    color: var(--product-muted);
+    margin-bottom: 12px;
+}
+
+.notification-empty h4 {
+    margin: 0 0 7px;
+    color: var(--product-text);
+    font-size: 14px;
+}
+
+.notification-empty p {
+    margin: 0;
+    color: var(--product-muted);
+    font-size: 12px;
+}
+
+
 
 /* Tablet */
 @media (max-width: 768px) {
-     .admin-topbar {
-        min-height: 60px;
-        padding: 10px 12px 10px 64px;
-        position: sticky;
-        top: 0;
-        z-index: 900;
+    .admin-topbar {
+        min-height: 68px;
+        padding: 0 15px 0 65px;
     }
-    
-    .admin-page-title {
+
+    .admin-title-icon {
+        width: 37px;
+        height: 37px;
         font-size: 18px;
     }
 
-    .admin-profile {
-        gap: 10px;
+    .admin-title-content h3 {
+        font-size: 16px;
     }
 
-    .admin-logout-btn {
-        padding: 9px 14px;
-        font-size: 13px;
+    .admin-title-content p {
+        font-size: 10px;
+    }
+
+    .admin-topbar-right {
+        gap: 12px;
+    }
+
+    .admin-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 12px;
+    }
+
+    .admin-name {
+        font-size: 12px;
+    }
+
+    .admin-role {
+        font-size: 10px;
     }
 }
 
 /* Mobile */
 @media (max-width: 480px) {
     .admin-topbar {
-        min-height: 60px;
-        padding: 10px 12px 10px 64px;
+        min-height: 64px;
+        padding: 0 10px 0 58px;
+        gap: 8px;
     }
 
-    .admin-page-title {
-        font-size: 15px;
-        white-space: nowrap;
+    .admin-topbar-left {
+        gap: 8px;
+    }
+
+    .admin-title-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    .admin-title-content h3 {
+        font-size: 14px;
+    }
+
+    .admin-title-content p {
+        display: none;
+    }
+
+    .admin-topbar-right {
+        gap: 9px;
     }
 
     .admin-profile {
         gap: 7px;
     }
 
-    .admin-name {
-        font-size: 10px;
-        max-width: 85px;
-    }
-
-    .admin-logout-btn {
-        padding: 8px 10px;
-        font-size: 12px;
-        border-radius: 6px;
-    }
-}
-
-/* Very small mobile */
-@media (max-width: 350px) {
-
-    .admin-topbar {
-        padding-left: 58px;
-        padding-right: 8px;
-    }
-
-    .admin-page-title {
-        font-size: 13px;
-    }
-
-    .admin-name {
-        max-width: 65px;
-        font-size: 10px;
-    }
-
-    .admin-logout-btn {
-        padding: 7px 8px;
+    .admin-avatar {
+        width: 32px;
+        height: 32px;
         font-size: 11px;
     }
+
+    .admin-name {
+        font-size: 11px;
+    }
+
+    .admin-role {
+        font-size: 9px;
+    }
+
+    .admin-topbar-divider {
+        height: 28px;
+    }
+
+    .admin-logout-btn {
+        width: 35px;
+        height: 35px;
+        min-height: 35px;
+        padding: 0;
+        border-radius: 8px;
+    }
+
+    .admin-logout-btn span {
+        display: none;
+    }
+
+    .admin-logout-btn svg {
+        font-size: 17px;
+    }
+
+    .admin-icon-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .notification-dropdown {
+        position: fixed;
+        top: 70px;
+        right: 10px;
+    }
+
 }
+
+/* Extra Small Screens */
+@media (max-width: 350px) {
+    .admin-profile-info {
+        display: none;
+    }
+
+    .admin-topbar-right {
+        gap: 6px;
+    }
+}
+

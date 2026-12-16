@@ -52,15 +52,28 @@ export default function AdminSidebar() {
                         Dashboard
                     </NavLink>
 
-                    <NavLink to="/admin/categories/import" onClick={closeMenu}>
-                        Import Category 
+                    <NavLink
+                        to="/admin/categories/import"
+                        onClick={closeMenu}
+                        className={({ isActive }) => isActive ? "active" : ""}
+                    >
+                        Import Category
                     </NavLink>
 
-                    <NavLink to="/admin/categories/add" onClick={closeMenu}>
+                    <NavLink
+                        to="/admin/categories/add"
+                        onClick={closeMenu}
+                        className={({ isActive }) => isActive ? "active" : ""}
+                    >
                         Add Category
                     </NavLink>
 
-                    <NavLink to="/admin/categories" onClick={closeMenu}>
+                    <NavLink
+                        to="/admin/categories"
+                        end
+                        onClick={closeMenu}
+                        className={({ isActive }) => isActive ? "active" : ""}
+                    >
                         Manage Category
                     </NavLink>
 

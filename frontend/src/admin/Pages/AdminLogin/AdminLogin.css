@@ -1,51 +1,45 @@
 
-/* ================================
-   ADMIN LOGIN PAGE
-================================ */
-
+/* Main Page */
 .admin-login-page {
     min-height: 100vh;
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    background: #f8fafc;
+    padding: 20px;
+    box-sizing: border-box;
+    background: var(--product-hover, #f8fafc);
 }
 
-/* ================================
-   LOGIN FORM
-================================ */
-
+/* Login Form */
 .admin-login-form {
     width: 100%;
-    max-width: 430px;
-    padding: 38px 34px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.09);
+    max-width: 420px;
+    padding: 35px;
+    box-sizing: border-box;
+    background: var(--product-bg, #ffffff);
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 14px;
+    box-shadow: var(--product-shadow, 0 4px 18px rgba(15, 23, 42, 0.07));
 }
 
+/* Heading */
 .admin-login-form h2 {
     margin: 0 0 8px;
-    color: #172554;
-    font-size: 28px;
-    font-weight: 750;
+    color: var(--product-text, #172554);
+    font-size: 27px;
+    font-weight: 700;
     text-align: center;
 }
 
 .admin-login-form > p {
-    margin: 0 0 30px;
-    color: #64748b;
+    margin: 0 0 28px;
+    color: var(--product-muted, #64748b);
     font-size: 14px;
     text-align: center;
 }
 
-/* ================================
-   FORM GROUP
-================================ */
-
+/* Form Groups */
 .admin-login-form .form-group {
     display: flex;
     flex-direction: column;
@@ -53,45 +47,45 @@
     margin-bottom: 20px;
 }
 
-.admin-login-form .form-group label {
-    color: #334155;
+.admin-login-form label {
+    color: var(--product-text, #172554);
     font-size: 13px;
     font-weight: 600;
 }
 
-.admin-login-form .form-group input {
+/* Inputs */
+.admin-login-form input {
     width: 100%;
     height: 46px;
-    padding: 0 14px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 0 13px;
+    box-sizing: border-box;
     outline: none;
-    background: #ffffff;
-    color: #0f172a;
+    border: 1px solid var(--product-border, #e2e8f0);
+    border-radius: 7px;
+    background: var(--product-bg, #ffffff);
+    color: var(--product-text, #172554);
     font-size: 14px;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.admin-login-form .form-group input::placeholder {
-    color: #94a3b8;
+.admin-login-form input::placeholder {
+    color: var(--product-muted, #94a3b8);
+    font-size: 13px;
 }
 
-.admin-login-form .form-group input:focus {
-    border-color: #f97316;
-    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.13);
+.admin-login-form input:focus {
+    border-color: var(--product-primary, #f97316);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
 }
 
-/* ================================
-   LOGIN BUTTON
-================================ */
-
+/* Login Button */
 .admin-login-form button {
     width: 100%;
-    height: 48px;
-    margin-top: 8px;
+    height: 47px;
+    margin-top: 5px;
     border: none;
-    border-radius: 8px;
-    background: #172554;
+    border-radius: 7px;
+    background: var(--product-primary, #f97316);
     color: #ffffff;
     font-size: 15px;
     font-weight: 600;
@@ -100,80 +94,65 @@
 }
 
 .admin-login-form button:hover:not(:disabled) {
-    background: #243b75;
+    background: var(--product-primary-hover, #ea580c);
     transform: translateY(-1px);
 }
 
+.admin-login-form button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
 .admin-login-form button:disabled {
-    background: #64748b;
+    opacity: 0.65;
     cursor: not-allowed;
-    opacity: 0.75;
 }
 
-/* ================================
-   DARK THEME
-================================ */
-
-[data-theme="dark"] .admin-login-page {
-    background: #0f172a;
+/* Tablet */
+@media (max-width: 768px) {
+    .admin-login-form {
+        max-width: 400px;
+        padding: 30px;
+    }
 }
 
-[data-theme="dark"] .admin-login-form {
-    background: #1e293b;
-    border-color: #334155;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-}
-
-[data-theme="dark"] .admin-login-form h2 {
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .admin-login-form > p {
-    color: #94a3b8;
-}
-
-[data-theme="dark"] .admin-login-form .form-group label {
-    color: #e2e8f0;
-}
-
-[data-theme="dark"] .admin-login-form .form-group input {
-    border-color: #475569;
-    background: #0f172a;
-    color: #f8fafc;
-}
-
-[data-theme="dark"] .admin-login-form .form-group input::placeholder {
-    color: #64748b;
-}
-
-[data-theme="dark"] .admin-login-form button {
-    background: #f97316;
-}
-
-[data-theme="dark"] .admin-login-form button:hover:not(:disabled) {
-    background: #ea580c;
-}
-
-/* ================================
-   RESPONSIVE
-================================ */
-
+/* Mobile */
 @media (max-width: 480px) {
     .admin-login-page {
         padding: 16px;
     }
 
     .admin-login-form {
-        padding: 30px 22px;
-        border-radius: 12px;
+        padding: 25px 20px;
+        border-radius: 11px;
     }
 
     .admin-login-form h2 {
-        font-size: 24px;
+        font-size: 23px;
     }
 
     .admin-login-form > p {
         font-size: 13px;
-        margin-bottom: 24px;
+        margin-bottom: 23px;
+    }
+
+    .admin-login-form input {
+        height: 44px;
+        font-size: 13px;
+    }
+
+    .admin-login-form button {
+        height: 44px;
+        font-size: 14px;
+    }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 350px) {
+    .admin-login-form {
+        padding: 22px 16px;
+    }
+
+    .admin-login-form h2 {
+        font-size: 21px;
     }
 }
